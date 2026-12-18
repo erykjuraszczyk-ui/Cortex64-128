@@ -22,7 +22,7 @@ module cortex_rv64i_directed_tb;
     put_word(24,enc_r(0,2,1,7,7)); put_word(28,enc_r(0,2,1,2,8));
     put_word(32,enc_r(0,2,1,3,9)); put_word(36,enc_i(63,2,1,10,7'h13));
     put_word(40,enc_i(63,10,5,11,7'h13));
-    put_word(44,{7'h20,6'd63,5'd10,3'b101,5'd12,7'h13});
+    put_word(44,{6'b010000,6'd63,5'd10,3'b101,5'd12,7'h13});
     put_word(48,32'h0010_0073); repeat(4) @(posedge clk); rst_n<=1;
   end
   always @(posedge clk) begin
@@ -52,7 +52,7 @@ module cortex_rv64i_directed_tb;
     if(dut.regs[10]!==64'h8000_0000_0000_0000) $fatal(1,"SLLI x10=%h",dut.regs[10]);
     if(dut.regs[11]!==1) $fatal(1,"SRLI x11=%h",dut.regs[11]);
     if(dut.regs[12]!==64'hffff_ffff_ffff_ffff) $fatal(1,"SRAI x12=%h",dut.regs[12]);
-    if(instret!==64'd12) $fatal(1,"instret=%0d expected 12",instret);
+    if(instret!==64'd13) $fatal(1,"instret=%0d expected 13",instret);
     $display("PASS: directed RV64I ALU execution; instret=%0d",instret); $finish;
   end
   initial begin repeat(5000) @(posedge clk); $fatal(1,"TIMEOUT pc=%h",pc_debug); end
