@@ -11,7 +11,7 @@ ADDI, ADD, SUB, XOR, OR, AND, SLT, SLTU, SLLI, SRLI and SRAI. Operands include z
 ## Assertions
 
 - x1 through x12 are checked against fixed 64-bit expected values.
-- instret must equal 12; EBREAK follows the core's existing halt convention.
+- instret must equal 13 (12 ALU instructions + EBREAK); EBREAK follows the core's existing halt convention.
 - Any synchronous fault fails the test.
 - A watchdog prevents a hung core from passing.
 
